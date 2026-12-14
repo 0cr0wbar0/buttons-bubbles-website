@@ -3,6 +3,12 @@
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import Goal1Icon from "@/assets/icons/(Our Goals) Number 1 Icon SVG.svg";
+import Goal2Icon from "@/assets/icons/(Our Goals) Number 2 Icon SVG.svg";
+import Goal3Icon from "@/assets/icons/(Our Goals) Number 3 Icon SVG.svg";
+import Goal4Icon from "@/assets/icons/(Our Goals) Number 4 Icon SVG.svg";
+
+const goalIcons = [Goal1Icon, Goal2Icon, Goal3Icon, Goal4Icon];
 
 const values = [
   { title: "Dignity", desc: "Placeholder text about treating everyone with dignity and respect." },
@@ -200,9 +206,12 @@ export default function AboutPage() {
               key={goal}
               className="flex items-start gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
-              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-lg font-bold text-navy">
-                {index + 1}
-              </span>
+              <img
+                src={goalIcons[index]}
+                alt=""
+                className="mt-0.5 block h-10 w-10 shrink-0"
+                aria-hidden="true"
+              />
               <p className="text-sm text-card-foreground">{goal}</p>
             </div>
           ))}

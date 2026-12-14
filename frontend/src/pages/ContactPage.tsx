@@ -2,11 +2,14 @@
 
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
+import EmailIcon from "@/assets/icons/Email Icon SVG.svg";
+import PhoneIcon from "@/assets/icons/Phone Icon SVG.svg";
+import LocationIcon from "@/assets/icons/Location Icon SVG.svg";
 
 const contactDetails = [
-  { icon: "📧", label: "Email", value: "placeholder@example.com" },
-  { icon: "📱", label: "Phone", value: "01234 567890 (placeholder)" },
-  { icon: "📍", label: "Location", value: "Placeholder address, City, County, Postcode" },
+  { icon: EmailIcon, label: "Email", value: "placeholder@example.com" },
+  { icon: PhoneIcon, label: "Phone", value: "01234 567890 (placeholder)" },
+  { icon: LocationIcon, label: "Location", value: "Placeholder address, City, County, Postcode" },
 ];
 
 const inputClass =
@@ -28,7 +31,16 @@ export default function ContactPage() {
               {contactDetails.map((detail) => (
                 <div key={detail.label} className="flex items-start gap-3">
                   <span className="mt-1 text-gold" aria-hidden="true">
-                    {detail.icon}
+                    {typeof detail.icon === "string" && detail.icon.startsWith("/") ? (
+                      <img
+                        src={detail.icon}
+                        alt=""
+                        className="h-9 w-9 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      detail.icon
+                    )}
                   </span>
                   <div>
                     <p className="font-bold text-foreground">{detail.label}</p>

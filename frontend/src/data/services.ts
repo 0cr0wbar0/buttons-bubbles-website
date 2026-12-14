@@ -1,5 +1,14 @@
 // Service definitions and support groups data used by ServicesPage.
 
+import WorkshopsIcon from "@/assets/icons/Workshops Icon SVG.svg";
+import ActivityPackIcon from "@/assets/icons/Activity Pack Icon SVG.svg";
+import CommunityEventIcon from "@/assets/icons/Community Event Icon SVG.svg";
+import SensoryTrailIcon from "@/assets/icons/Sensory Trail Icon SVG.svg";
+import AdvocacyIcon from "@/assets/icons/Advocacy Icon SVG.svg";
+import InclusionConsultancyIcon from "@/assets/icons/Inclusion Consultancy Icon SVG.svg";
+import AccessibilityTrainingIcon from "@/assets/icons/Accessibility Training Icon SVG.svg";
+import CustomExperiencesIcon from "@/assets/icons/Custom Experiences Icon SVG.svg";
+
 export const services = [
   {
     title: "Workshops",
@@ -9,7 +18,7 @@ export const services = [
       "Whether you're a school, charity, or community group, we come to you (or meet you online) to deliver sessions ranging from 45 minutes to 2 hours.",
       "Just tell us what you're looking for, and we'll build something unique for you.",
     ],
-    icon: "🎨",
+    icon: WorkshopsIcon,
   },
   {
     title: "Activity Packs",
@@ -19,7 +28,7 @@ export const services = [
       "Our themed packs are character-led and designed so people of all ages can get involved, whatever their setup.",
       "They are released throughout the year and are free to download, though we're always happy to chat about bespoke physical versions for your organisation.",
     ],
-    icon: "📦",
+    icon: ActivityPackIcon,
   },
   {
     title: "Community Events",
@@ -28,7 +37,7 @@ export const services = [
     descriptionParts: [
       "No pressure, no rigid schedules – just drop in, have a look, and get involved in whatever way feels right.",
     ],
-    icon: "🎉",
+    icon: CommunityEventIcon,
   },
   {
     title: "Sensory Trail",
@@ -37,7 +46,7 @@ export const services = [
     descriptionParts: [
       "There's no 'right' way to go through it, just take your time and engage with what catches your interest.",
     ],
-    icon: "🌿",
+    icon: SensoryTrailIcon,
   },
   {
     title: "Advocacy",
@@ -46,7 +55,7 @@ export const services = [
     descriptionParts: [
       "It's about raising awareness and pushing for changes that actually make sense for the community.",
     ],
-    icon: "📢",
+    icon: AdvocacyIcon,
   },
   {
     title: "Inclusion Consultancy",
@@ -56,7 +65,7 @@ export const services = [
       "We look at what's in place, what's getting in the way and what could be improved.",
       "Then we suggest practical changes that work in the real world, not just on paper.",
     ],
-    icon: "💼",
+    icon: InclusionConsultancyIcon,
   },
   {
     title: "Accessibility Training",
@@ -65,7 +74,7 @@ export const services = [
     descriptionParts: [
       "We keep it clear and practical so your team can stop worrying about 'getting it wrong' and start putting things into practice.",
     ],
-    icon: "📚",
+    icon: AccessibilityTrainingIcon,
   },
   {
     title: "Custom Experiences",
@@ -74,7 +83,7 @@ export const services = [
     descriptionParts: [
       "Whether you need a special event, bespoke workshop series, or tailored activity packs, we'll design something that's uniquely yours while maintaining Bubble World's inclusive principles.",
     ],
-    icon: "✨",
+    icon: CustomExperiencesIcon,
   },
   {
     title: "Coffee Morning",

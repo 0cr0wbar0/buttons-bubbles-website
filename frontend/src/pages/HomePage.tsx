@@ -3,37 +3,43 @@
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import WorkshopsIcon from "@/assets/icons/Workshops Icon SVG.svg";
+import ActivityPackIcon from "@/assets/icons/Activity Pack Icon SVG.svg";
+import CommunityEventIcon from "@/assets/icons/Community Event Icon SVG.svg";
+import SensoryTrailIcon from "@/assets/icons/Sensory Trail Icon SVG.svg";
+import InclusionConsultancyIcon from "@/assets/icons/Inclusion Consultancy Icon SVG.svg";
+import AccessibilityTrainingIcon from "@/assets/icons/Accessibility Training Icon SVG.svg";
 
 const SERVICE_CARDS = [
   {
     title: "Workshops",
     desc: "Tailored activities and games designed specifically for your group, whether you're a school, charity, or community organization.",
-    icon: "🎨",
+    icon: WorkshopsIcon,
   },
   {
     title: "Activity Packs",
     desc: "Free downloadable themed packs you can access from anywhere, perfect for home or hospital use.",
-    icon: "📦",
+    icon: ActivityPackIcon,
   },
   {
     title: "Community Events",
     desc: "Inclusive drop-in experiences where you can join in without pressure or rigid schedules.",
-    icon: "🎉",
+    icon: CommunityEventIcon,
   },
   {
     title: "Sensory Trail",
     desc: "Multi-sensory guided experiences designed to be explored at your own pace.",
-    icon: "🌿",
+    icon: SensoryTrailIcon,
   },
   {
     title: "Inclusion Consultancy",
     desc: "Helping organizations create genuinely inclusive spaces with practical, real-world solutions.",
-    icon: "💼",
+    icon: InclusionConsultancyIcon,
   },
   {
     title: "Accessibility Training",
     desc: "Practical training focused on real-life situations and day-to-day confidence building.",
-    icon: "📚",
+    icon: AccessibilityTrainingIcon,
   },
 ];
 
@@ -102,7 +108,16 @@ export default function HomePage() {
               className="rounded-2xl border border-border bg-card p-6 text-left transition-all hover:shadow-lg hover:-translate-y-1"
             >
               <span className="text-3xl" aria-hidden="true">
-                {svc.icon}
+                {typeof svc.icon === "string" && svc.icon.startsWith("/") ? (
+                  <img
+                    src={svc.icon}
+                    alt=""
+                    className="h-9 w-9 shrink-0"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  svc.icon
+                )}
               </span>
               <h3 className="mt-3 text-lg font-bold text-card-foreground">{svc.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{svc.desc}</p>
@@ -119,7 +134,7 @@ export default function HomePage() {
       <Section id="values" title="Our Values" background="navy">
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {VALUES.map((v) => (
-            <div key={v.title} className="rounded-2xl bg-navy-light p-6 text-center">
+            <div key={v.title} className="rounded-2xl bg-navy-light dark:bg-navy-dark dark:border dark:border-navy-light p-6 text-center">
               <h3 className="text-xl font-bold text-gold">{v.title}</h3>
               <p className="mt-2 text-sm text-cream/80">{v.desc}</p>
             </div>

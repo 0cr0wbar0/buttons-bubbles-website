@@ -21,7 +21,16 @@ export function ServiceCard({ service, id }: ServiceCardProps) {
       className="rounded-2xl border border-border bg-card p-6 transition-all hover:shadow-lg hover:-translate-y-1"
     >
       <span className="text-3xl" aria-hidden="true">
-        {service.icon}
+        {typeof service.icon === "string" && service.icon.startsWith("/") ? (
+          <img
+            src={service.icon}
+            alt=""
+            className="h-9 w-9 shrink-0"
+            aria-hidden="true"
+          />
+        ) : (
+          service.icon
+        )}
       </span>
       <h3 className="mt-3 text-lg font-bold text-card-foreground">{service.title}</h3>
       <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{service.description}</p>
@@ -47,7 +56,16 @@ export function SimpleServiceCard({ service, onClick }: SimpleServiceCardProps) 
       aria-label={`Navigate to ${service.title} service details`}
     >
       <span className="text-xl" aria-hidden="true">
-        {service.icon}
+        {typeof service.icon === "string" && service.icon.startsWith("/") ? (
+          <img
+            src={service.icon}
+            alt=""
+            className="block mx-auto h-6 w-6 shrink-0"
+            aria-hidden="true"
+          />
+        ) : (
+          service.icon
+        )}
       </span>
       <h3 className="mt-2 text-sm font-bold text-card-foreground">{service.title}</h3>
     </button>
