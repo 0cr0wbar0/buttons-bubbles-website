@@ -1,16 +1,42 @@
-﻿// Contact page — contact details, message form, and feedback form with rating.
-
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
+import EmailIcon from "@/assets/icons/Email Icon SVG.svg";
+import PhoneIcon from "@/assets/icons/Phone Icon SVG.svg";
+import LocationIcon from "@/assets/icons/Location Icon SVG.svg";
 
 const contactDetails = [
-  { icon: "📧", label: "Email", value: "placeholder@example.com" },
-  { icon: "📱", label: "Phone", value: "01234 567890 (placeholder)" },
-  { icon: "📍", label: "Location", value: "Placeholder address, City, County, Postcode" },
+  { icon: EmailIcon, label: "Email", value: "placeholder@example.com" },
+  { icon: PhoneIcon, label: "Phone", value: "01234 567890 (placeholder)" },
+  { icon: LocationIcon, label: "Location", value: "Placeholder address, City, County, Postcode" },
 ];
 
-const inputClass =
-  "mt-1 w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold";
+// Shared form field — label + input/textarea with consistent styling.
+function FormField({
+  id,
+  label,
+  type = "text",
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+}) {
+  const cls =
+    "mt-1 w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold";
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-bold text-foreground">
+        {label}
+      </label>
+      {type === "textarea" ? (
+        <textarea id={id} rows={4} className={cls} placeholder={placeholder} />
+      ) : (
+        <input id={id} type={type} className={cls} placeholder={placeholder} />
+      )}
+    </div>
+  );
+}
 
 export default function ContactPage() {
   return (
@@ -28,7 +54,16 @@ export default function ContactPage() {
               {contactDetails.map((detail) => (
                 <div key={detail.label} className="flex items-start gap-3">
                   <span className="mt-1 text-gold" aria-hidden="true">
-                    {detail.icon}
+                    {typeof detail.icon === "string" && detail.icon.startsWith("/") ? (
+                      <img
+                        src={detail.icon}
+                        alt=""
+                        className="h-9 w-9 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      detail.icon
+                    )}
                   </span>
                   <div>
                     <p className="font-bold text-foreground">{detail.label}</p>
@@ -44,56 +79,24 @@ export default function ContactPage() {
               className="space-y-4 rounded-2xl border border-border bg-card p-8"
               onSubmit={(e) => e.preventDefault()}
             >
-              <div>
-                <label htmlFor="contact-name" className="block text-sm font-bold text-foreground">
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  className={inputClass}
-                  placeholder="Placeholder name"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="block text-sm font-bold text-foreground">
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  className={inputClass}
-                  placeholder="placeholder@example.com"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="block text-sm font-bold text-foreground"
-                >
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  type="text"
-                  className={inputClass}
-                  placeholder="Placeholder subject"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block text-sm font-bold text-foreground"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  className={inputClass}
-                  placeholder="Placeholder message..."
-                />
-              </div>
+              <FormField id="contact-name" label="Name" placeholder="Placeholder name" />
+              <FormField
+                id="contact-email"
+                label="Email"
+                type="email"
+                placeholder="placeholder@example.com"
+              />
+              <FormField
+                id="contact-subject"
+                label="Subject"
+                placeholder="Placeholder subject"
+              />
+              <FormField
+                id="contact-message"
+                label="Message"
+                type="textarea"
+                placeholder="Placeholder message..."
+              />
               <button type="submit" className="btn-primary btn-block">
                 Send Message
               </button>
@@ -115,34 +118,17 @@ export default function ContactPage() {
             className="space-y-6 rounded-2xl border border-border bg-card p-8"
             onSubmit={(e) => e.preventDefault()}
           >
-            <div>
-              <label
-                htmlFor="feedback-name"
-                className="block text-sm font-bold text-card-foreground"
-              >
-                Name (optional)
-              </label>
-              <input
-                id="feedback-name"
-                type="text"
-                className={inputClass}
-                placeholder="Placeholder name"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="feedback-email"
-                className="block text-sm font-bold text-card-foreground"
-              >
-                Email (optional)
-              </label>
-              <input
-                id="feedback-email"
-                type="email"
-                className={inputClass}
-                placeholder="placeholder@example.com"
-              />
-            </div>
+            <FormField
+              id="feedback-name"
+              label="Name (optional)"
+              placeholder="Placeholder name"
+            />
+            <FormField
+              id="feedback-email"
+              label="Email (optional)"
+              type="email"
+              placeholder="placeholder@example.com"
+            />
             <fieldset>
               <legend className="text-sm font-bold text-card-foreground">
                 How would you rate your experience?
@@ -156,20 +142,12 @@ export default function ContactPage() {
                 ))}
               </div>
             </fieldset>
-            <div>
-              <label
-                htmlFor="feedback-message"
-                className="block text-sm font-bold text-card-foreground"
-              >
-                Your Feedback
-              </label>
-              <textarea
-                id="feedback-message"
-                rows={5}
-                className={inputClass}
-                placeholder="Placeholder feedback..."
-              />
-            </div>
+            <FormField
+              id="feedback-message"
+              label="Your Feedback"
+              type="textarea"
+              placeholder="Placeholder feedback..."
+            />
             <button type="submit" className="btn-primary btn-block">
               Submit Feedback
             </button>

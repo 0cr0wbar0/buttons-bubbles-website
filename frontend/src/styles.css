@@ -610,14 +610,14 @@ button.btn-block {
   --accent-foreground: #f4f0e8;
   --border: #3a5070;
   --input: #334a6a;
-  --navy: #213659;
-  --navy-light: #2a4060;
-  --navy-dark: #1a2d4e;
-  --gold: #f2d46a;
-  --gold-light: #fae89a;
-  --gold-dark: #c9a83a;
-  --orange: #e8a84c;
-  --orange-light: #f5c87a;
+  --navy: #193054;
+  --navy-light: #85b4f2;
+  --navy-dark: #113257;
+  --gold: #fedd5a;
+  --gold-light: #ffd9a8;
+  --gold-dark: #995700;
+  --orange: #fdaa3c;
+  --orange-light: #ffd9a8;
   --cream: #f0ede6;
   --cream-dark: #c9c4b8;
 }

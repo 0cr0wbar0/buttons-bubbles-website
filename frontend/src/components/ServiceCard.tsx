@@ -1,12 +1,24 @@
-// Card components for displaying services.
-// ServiceCard is the full version with title, description and icon.
-// SimpleServiceCard is a compact button-like version used in the grid picker.
-
 interface Service {
   title: string;
   description: string;
   descriptionParts?: string[];
   icon: string;
+}
+
+interface ServiceIconProps {
+  icon: Service["icon"];
+  size: "sm" | "lg";
+}
+
+// Shared icon rendering — SVG component or image URL, sized per card variant.
+function ServiceIcon({ icon, size }: ServiceIconProps) {
+  const isImage = typeof icon === "string" && icon.startsWith("/");
+  const cls = size === "lg" ? "h-9 w-9 shrink-0" : "block mx-auto h-6 w-6 shrink-0";
+
+  if (isImage) {
+    return <img src={icon} alt="" className={cls} aria-hidden="true" />;
+  }
+  return <span className="text-3xl" aria-hidden="true">{icon}</span>;
 }
 
 interface ServiceCardProps {
@@ -20,9 +32,7 @@ export function ServiceCard({ service, id }: ServiceCardProps) {
       id={id}
       className="rounded-2xl border border-border bg-card p-6 transition-all hover:shadow-lg hover:-translate-y-1"
     >
-      <span className="text-3xl" aria-hidden="true">
-        {service.icon}
-      </span>
+      <ServiceIcon icon={service.icon} size="lg" />
       <h3 className="mt-3 text-lg font-bold text-card-foreground">{service.title}</h3>
       <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{service.description}</p>
       {service.descriptionParts?.map((part) => (
@@ -46,9 +56,7 @@ export function SimpleServiceCard({ service, onClick }: SimpleServiceCardProps) 
       onClick={onClick}
       aria-label={`Navigate to ${service.title} service details`}
     >
-      <span className="text-xl" aria-hidden="true">
-        {service.icon}
-      </span>
+      <ServiceIcon icon={service.icon} size="sm" />
       <h3 className="mt-2 text-sm font-bold text-card-foreground">{service.title}</h3>
     </button>
   );
