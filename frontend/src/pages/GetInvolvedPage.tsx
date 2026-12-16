@@ -1,10 +1,8 @@
-// Get Involved page — booking form, events, donate, volunteer roles, and login forms.
-
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { useState } from "react";
 
-// Reusable form field: label + input/textarea with consistent styling.
+// Shared form field — label + input/textarea with consistent styling.
 function FormField({
   id,
   label,
@@ -32,7 +30,7 @@ function FormField({
   );
 }
 
-// Reusable login form used by both Member and Professional logins.
+// Shared login form for Member and Professional sections.
 function LoginForm({
   id,
   title,

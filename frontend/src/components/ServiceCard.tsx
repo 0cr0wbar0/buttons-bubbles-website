@@ -1,7 +1,3 @@
-// Card components for displaying services.
-// ServiceCard is the full version with title, description and icon.
-// SimpleServiceCard is a compact button-like version used in the grid picker.
-
 interface Service {
   title: string;
   description: string;
@@ -14,8 +10,7 @@ interface ServiceIconProps {
   size: "sm" | "lg";
 }
 
-// Renders a service icon — either an imported SVG component or an image URL.
-// Extracted so ServiceCard and SimpleServiceCard share identical icon logic.
+// Shared icon rendering — SVG component or image URL, sized per card variant.
 function ServiceIcon({ icon, size }: ServiceIconProps) {
   const isImage = typeof icon === "string" && icon.startsWith("/");
   const cls = size === "lg" ? "h-9 w-9 shrink-0" : "block mx-auto h-6 w-6 shrink-0";

@@ -1,6 +1,4 @@
-﻿// Contact page — contact details, message form, and feedback form with rating.
-
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import EmailIcon from "@/assets/icons/Email Icon SVG.svg";
 import PhoneIcon from "@/assets/icons/Phone Icon SVG.svg";
@@ -12,8 +10,7 @@ const contactDetails = [
   { icon: LocationIcon, label: "Location", value: "Placeholder address, City, County, Postcode" },
 ];
 
-// Reusable form field: label + input/textarea with consistent styling.
-// Keeps contact and feedback forms DRY while staying explicit about each field.
+// Shared form field — label + input/textarea with consistent styling.
 function FormField({
   id,
   label,
