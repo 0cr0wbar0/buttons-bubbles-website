@@ -3,6 +3,7 @@
 import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import { ServiceCard } from "@/components/ServiceCard";
 import WorkshopsIcon from "@/assets/icons/Workshops Icon SVG.svg";
 import ActivityPackIcon from "@/assets/icons/Activity Pack Icon SVG.svg";
 import CommunityEventIcon from "@/assets/icons/Community Event Icon SVG.svg";
@@ -13,32 +14,32 @@ import AccessibilityTrainingIcon from "@/assets/icons/Accessibility Training Ico
 const SERVICE_CARDS = [
   {
     title: "Workshops",
-    desc: "Tailored activities and games designed specifically for your group, whether you're a school, charity, or community organization.",
+    description: "Tailored activities and games designed specifically for your group, whether you're a school, charity, or community organization.",
     icon: WorkshopsIcon,
   },
   {
     title: "Activity Packs",
-    desc: "Free downloadable themed packs you can access from anywhere, perfect for home or hospital use.",
+    description: "Free downloadable themed packs you can access from anywhere, perfect for home or hospital use.",
     icon: ActivityPackIcon,
   },
   {
     title: "Community Events",
-    desc: "Inclusive drop-in experiences where you can join in without pressure or rigid schedules.",
+    description: "Inclusive drop-in experiences where you can join in without pressure or rigid schedules.",
     icon: CommunityEventIcon,
   },
   {
     title: "Sensory Trail",
-    desc: "Multi-sensory guided experiences designed to be explored at your own pace.",
+    description: "Multi-sensory guided experiences designed to be explored at your own pace.",
     icon: SensoryTrailIcon,
   },
   {
     title: "Inclusion Consultancy",
-    desc: "Helping organizations create genuinely inclusive spaces with practical, real-world solutions.",
+    description: "Helping organizations create genuinely inclusive spaces with practical, real-world solutions.",
     icon: InclusionConsultancyIcon,
   },
   {
     title: "Accessibility Training",
-    desc: "Practical training focused on real-life situations and day-to-day confidence building.",
+    description: "Practical training focused on real-life situations and day-to-day confidence building.",
     icon: AccessibilityTrainingIcon,
   },
 ];
@@ -103,25 +104,7 @@ export default function HomePage() {
       >
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICE_CARDS.map((svc) => (
-            <div
-              key={svc.title}
-              className="rounded-2xl border border-border bg-card p-6 text-left transition-all hover:shadow-lg hover:-translate-y-1"
-            >
-              <span className="text-3xl" aria-hidden="true">
-                {typeof svc.icon === "string" && svc.icon.startsWith("/") ? (
-                  <img
-                    src={svc.icon}
-                    alt=""
-                    className="h-9 w-9 shrink-0"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  svc.icon
-                )}
-              </span>
-              <h3 className="mt-3 text-lg font-bold text-card-foreground">{svc.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{svc.desc}</p>
-            </div>
+            <ServiceCard key={svc.title} service={svc} />
           ))}
         </div>
         <div className="text-center mt-8">

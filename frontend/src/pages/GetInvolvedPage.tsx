@@ -4,6 +4,75 @@ import { Link } from "react-router-dom";
 import { PageHero } from "@/components/PageHero";
 import { useState } from "react";
 
+// Reusable form field: label + input/textarea with consistent styling.
+function FormField({
+  id,
+  label,
+  type = "text",
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+}) {
+  const cls =
+    "mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold";
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-bold text-card-foreground">
+        {label}
+      </label>
+      {type === "textarea" ? (
+        <textarea id={id} rows={4} className={cls} placeholder={placeholder} />
+      ) : (
+        <input id={id} type={type} className={cls} placeholder={placeholder} />
+      )}
+    </div>
+  );
+}
+
+// Reusable login form used by both Member and Professional logins.
+function LoginForm({
+  id,
+  title,
+  subtitle,
+  emailId,
+  passwordId,
+  buttonLabel,
+  buttonVariant = "primary",
+}: {
+  id?: string;
+  title: string;
+  subtitle: string;
+  emailId: string;
+  passwordId: string;
+  buttonLabel: string;
+  buttonVariant?: "primary" | "secondary";
+}) {
+  return (
+    <div id={id} className="rounded-2xl border border-border bg-card p-8">
+      <h2 className="text-left text-2xl font-bold text-card-foreground">{title}</h2>
+      <p className="mt-2 text-left text-sm text-muted-foreground">{subtitle}</p>
+      <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
+        <FormField id={emailId} label="Email" type="email" placeholder="placeholder@example.com" />
+        <FormField
+          id={passwordId}
+          label="Password"
+          type="password"
+          placeholder="••••••••"
+        />
+        <button
+          type="submit"
+          className={`btn-${buttonVariant} btn-block`}
+        >
+          {buttonLabel}
+        </button>
+      </form>
+    </div>
+  );
+}
+
 const VOLUNTEER_ROLES = [
   {
     title: "Placeholder Volunteer Role",
@@ -85,39 +154,13 @@ export default function GetInvolvedPage() {
             className="space-y-6 rounded-2xl border border-border bg-card p-8"
             onSubmit={(e) => e.preventDefault()}
           >
-            <div>
-              <label htmlFor="name" className="block text-sm font-bold text-card-foreground">
-                Full Name
-              </label>
-              <input
-                id="name"
-                type="text"
-                className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                placeholder="Placeholder name"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm font-bold text-card-foreground">
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                placeholder="placeholder@example.com"
-              />
-            </div>
-            <div>
-              <label htmlFor="org" className="block text-sm font-bold text-card-foreground">
-                Organisation (optional)
-              </label>
-              <input
-                id="org"
-                type="text"
-                className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                placeholder="Placeholder organisation"
-              />
-            </div>
+            <FormField id="name" label="Full Name" placeholder="Placeholder name" />
+            <FormField id="email" label="Email" type="email" placeholder="placeholder@example.com" />
+            <FormField
+              id="org"
+              label="Organisation (optional)"
+              placeholder="Placeholder organisation"
+            />
             <fieldset>
               <legend className="text-sm font-bold text-card-foreground">Service Type</legend>
               <div className="mt-2 space-y-2">
@@ -128,17 +171,12 @@ export default function GetInvolvedPage() {
                 ))}
               </div>
             </fieldset>
-            <div>
-              <label htmlFor="message" className="block text-sm font-bold text-card-foreground">
-                Tell us what you need
-              </label>
-              <textarea
-                id="message"
-                rows={4}
-                className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                placeholder="Placeholder message..."
-              />
-            </div>
+            <FormField
+              id="message"
+              label="Tell us what you need"
+              type="textarea"
+              placeholder="Placeholder message..."
+            />
             <button type="submit" className="btn-primary btn-block">
               Submit Booking Request
             </button>
@@ -231,33 +269,13 @@ export default function GetInvolvedPage() {
                 >
                   Card Number
                 </label>
-                <input
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                  type="text"
-                  maxLength={16}
-                  name="card-number"
+                <FormField
+                  id="card-number"
+                  label="Card Number"
                   placeholder="0000 0000 0000 0000"
                 />
-                <label htmlFor="expiry" className="block text-sm font-bold text-card-foreground">
-                  Expiry
-                </label>
-                <input
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                  type="text"
-                  maxLength={5}
-                  name="expiry"
-                  placeholder="00/00"
-                />
-                <label htmlFor="cvv" className="block text-sm font-bold text-card-foreground">
-                  CVV
-                </label>
-                <input
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold focus:border-gold"
-                  type="text"
-                  maxLength={3}
-                  name="cvv"
-                  placeholder="000"
-                />
+                <FormField id="expiry" label="Expiry" placeholder="00/00" />
+                <FormField id="cvv" label="CVV" placeholder="000" />
               </div>
             )}
             <button type="submit" className="btn-primary btn-block">
@@ -340,84 +358,24 @@ export default function GetInvolvedPage() {
       {/* Login forms */}
       <section id="members" className="bg-background px-4 py-16 scroll-mt-24">
         <div className="mx-auto grid gap-8 max-w-5xl md:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-8">
-            <h2 className="text-left text-2xl font-bold text-card-foreground">Member Log In</h2>
-            <p className="mt-2 text-left text-sm text-muted-foreground">
-              Placeholder. Access exclusive content and community features.
-            </p>
-            <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label htmlFor="mem-email" className="block text-sm font-bold text-card-foreground">
-                  Email
-                </label>
-                <input
-                  id="mem-email"
-                  type="email"
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold"
-                  placeholder="placeholder@example.com"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="mem-password"
-                  className="block text-sm font-bold text-card-foreground"
-                >
-                  Password
-                </label>
-                <input
-                  id="mem-password"
-                  type="password"
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold"
-                  placeholder="••••••••"
-                />
-              </div>
-              <button type="submit" className="btn-primary btn-block">
-                Log In
-              </button>
-            </form>
-          </div>
+          <LoginForm
+            title="Member Log In"
+            subtitle="Placeholder. Access exclusive content and community features."
+            emailId="mem-email"
+            passwordId="mem-password"
+            buttonLabel="Log In"
+            buttonVariant="primary"
+          />
 
-          <div
+          <LoginForm
             id="professionals"
-            className="rounded-2xl border border-border bg-card p-8 scroll-mt-24"
-          >
-            <h2 className="text-left text-2xl font-bold text-card-foreground">
-              Professionals Log In
-            </h2>
-            <p className="mt-2 text-left text-sm text-muted-foreground">
-              Placeholder. Access training materials, guides and resources.
-            </p>
-            <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label htmlFor="pro-email" className="block text-sm font-bold text-card-foreground">
-                  Email
-                </label>
-                <input
-                  id="pro-email"
-                  type="email"
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold"
-                  placeholder="placeholder@example.com"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="pro-password"
-                  className="block text-sm font-bold text-card-foreground"
-                >
-                  Password
-                </label>
-                <input
-                  id="pro-password"
-                  type="password"
-                  className="mt-1 w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:ring-2 focus:ring-gold"
-                  placeholder="••••••••"
-                />
-              </div>
-              <button type="submit" className="btn-secondary btn-block">
-                Log In
-              </button>
-            </form>
-          </div>
+            title="Professionals Log In"
+            subtitle="Placeholder. Access training materials, guides and resources."
+            emailId="pro-email"
+            passwordId="pro-password"
+            buttonLabel="Log In"
+            buttonVariant="secondary"
+          />
         </div>
       </section>
     </div>
